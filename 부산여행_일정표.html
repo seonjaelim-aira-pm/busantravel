@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌊 부산 여행 일정</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #e8f6fd;
+    --sky2: #ceedf9;
+    --ocean: #1a8fc1;
+    --ocean-deep: #0f6a96;
+    --ocean-light: #4db3d9;
+    --wave: #a8dff0;
+    --sun: #f9c430;
+    --sun-glow: #fda832;
+    --sand: #fef4d6;
+    --sand2: #fde8a0;
+    --coral: #f2614a;
+    --coral-light: #ff8370;
+    --foam: #ffffff;
+    --text: #1a3d52;
+    --text-soft: #4a7a96;
+    --text-light: #7badc4;
+    --green: #3aaa6e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--sky);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    padding: 48px 20px 0;
+    text-align: center;
+    background: linear-gradient(180deg, #b8e8f8 0%, #d8f0fb 50%, var(--sky) 100%);
+    overflow: hidden;
+  }
+
+  .sun {
+    position: absolute;
+    top: -30px; right: 40px;
+    width: 130px; height: 130px;
+    background: radial-gradient(circle, #ffe566 30%, #fda832 65%, transparent 75%);
+    border-radius: 50%;
+    animation: sunPulse 4s ease-in-out infinite;
+    filter: blur(1px);
+  }
+  .sun::after {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(253,168,50,0.25) 40%, transparent 70%);
+    animation: sunPulse 4s ease-in-out infinite reverse;
+  }
+
+  @keyframes sunPulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.06); opacity: 0.92; }
+  }
+
+  .cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.75;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+  }
+  .c1 { width: 80px; height: 26px; top: 30px; left: 18px; animation: drift 18s linear infinite; }
+  .c1::before { width: 38px; height: 38px; top: -18px; left: 12px; }
+  .c1::after  { width: 26px; height: 26px; top: -12px; left: 38px; }
+  .c2 { width: 55px; height: 18px; top: 55px; left: -10px; animation: drift 26s linear infinite 6s; opacity: 0.5; }
+  .c2::before { width: 26px; height: 26px; top: -12px; left: 8px; }
+
+  @keyframes drift {
+    from { transform: translateX(-120px); }
+    to   { transform: translateX(calc(100vw + 120px)); }
+  }
+
+  .hero-label {
+    position: relative;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--ocean);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+
+  .hero-title {
+    position: relative;
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(2.6rem, 10vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--ocean-deep);
+    margin-bottom: 10px;
+    text-shadow: 0 2px 0 rgba(255,255,255,0.8), 0 4px 16px rgba(15,106,150,0.15);
+  }
+
+  .hero-dates {
+    position: relative;
+    font-size: 13px;
+    color: var(--text-soft);
+    letter-spacing: 2px;
+    font-weight: 500;
+    margin-bottom: 36px;
+  }
+
+  .waves-wrap {
+    position: relative;
+    height: 90px;
+  }
+
+  .wave-svg {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 200%;
+    height: 100%;
+  }
+
+  .wave-svg.w1 { animation: waveMove 5s linear infinite; opacity: 1; }
+  .wave-svg.w2 { animation: waveMove 7s linear infinite reverse; opacity: 0.55; }
+  .wave-svg.w3 { animation: waveMove 9s linear infinite 1.5s; opacity: 0.3; }
+
+  @keyframes waveMove {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── TABS ── */
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--foam);
+    border-bottom: 2px solid var(--wave);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 2px 12px rgba(26,143,193,0.12);
+  }
+
+  .tab {
+    padding: 9px 30px;
+    border-radius: 30px;
+    border: 2px solid var(--wave);
+    background: transparent;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    letter-spacing: 0.5px;
+  }
+
+  .tab.active, .tab:hover {
+    background: var(--ocean);
+    border-color: var(--ocean);
+    color: white;
+    box-shadow: 0 4px 14px rgba(26,143,193,0.35);
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 16px 80px;
+  }
+
+  .day-section { display: none; }
+  .day-section.active { display: block; }
+
+  .day-header {
+    padding: 28px 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .day-badge {
+    background: var(--coral);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(242,97,74,0.3);
+  }
+
+  .day-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ocean-deep);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 22px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 10px; bottom: 10px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--ocean-light) 0%, var(--sun-glow) 100%);
+    opacity: 0.4;
+    border-radius: 2px;
+  }
+
+  .event {
+    position: relative;
+    margin-bottom: 14px;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeUp 0.4s ease forwards;
+  }
+
+  .event:nth-child(1)  { animation-delay: .05s }
+  .event:nth-child(2)  { animation-delay: .10s }
+  .event:nth-child(3)  { animation-delay: .15s }
+  .event:nth-child(4)  { animation-delay: .20s }
+  .event:nth-child(5)  { animation-delay: .25s }
+  .event:nth-child(6)  { animation-delay: .30s }
+  .event:nth-child(7)  { animation-delay: .35s }
+  .event:nth-child(8)  { animation-delay: .40s }
+  .event:nth-child(9)  { animation-delay: .45s }
+  .event:nth-child(10) { animation-delay: .50s }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .event-dot {
+    position: absolute;
+    left: -19px; top: 17px;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: var(--ocean-light);
+    border: 2.5px solid white;
+    box-shadow: 0 0 0 2px var(--ocean-light);
+  }
+
+  .event-dot.food  { background: var(--coral);  box-shadow: 0 0 0 2px var(--coral); }
+  .event-dot.move  { background: var(--sand2);  box-shadow: 0 0 0 2px var(--sand2); }
+  .event-dot.night { background: var(--sun);    box-shadow: 0 0 0 2px var(--sun); }
+  .event-dot.sleep { background: var(--green);  box-shadow: 0 0 0 2px var(--green); }
+
+  .event-card {
+    background: white;
+    border: 1.5px solid rgba(168,223,240,0.5);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 10px rgba(26,143,193,0.07);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+
+  .event-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26,143,193,0.14);
+  }
+
+  .event-time {
+    font-size: 11px;
+    color: var(--ocean);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+  }
+
+  .event-place {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .event-desc {
+    font-size: 13px;
+    color: var(--text-soft);
+    line-height: 1.55;
+    margin-top: 4px;
+  }
+
+  .event-tip {
+    margin-top: 9px;
+    padding: 8px 11px;
+    background: var(--sky);
+    border-left: 3px solid var(--ocean-light);
+    border-radius: 0 10px 10px 0;
+    font-size: 12px;
+    color: var(--text-soft);
+    line-height: 1.55;
+  }
+
+  .tip-label {
+    display: block;
+    color: var(--ocean);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+
+  .address {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 9px;
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .tag-food  { background: #fde8e4; color: var(--coral); }
+  .tag-sight { background: #ddf0f9; color: var(--ocean); }
+  .tag-move  { background: #fef8e0; color: #c8972a; }
+  .tag-night { background: #fff8d6; color: #b8860b; }
+  .tag-sleep { background: #e2f7ed; color: var(--green); }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #fff7d6 0%, #d8f3fc 100%);
+    border: 1.5px solid var(--wave);
+    border-radius: 14px;
+    padding: 13px 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--text-soft);
+    line-height: 1.6;
+    box-shadow: 0 2px 10px rgba(26,143,193,0.07);
+  }
+
+  .highlight-box strong { color: var(--ocean-deep); font-weight: 700; }
+
+  .footer {
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 13px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+
+  <div class="hero-label">Travel Itinerary</div>
+  <h1 class="hero-title">부산 여행 🌊</h1>
+  <div class="hero-dates">2025년 5월 1일 — 5월 2일</div>
+
+  <div class="waves-wrap">
+    <svg class="wave-svg w1" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,45 C180,80 360,10 540,45 C720,80 900,10 1080,45 C1260,80 1350,30 1440,45 L1440,90 L0,90 Z" fill="#4db3d9" fill-opacity="0.35"/>
+    </svg>
+    <svg class="wave-svg w2" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,55 C200,20 400,75 600,50 C800,25 1000,70 1200,50 C1320,38 1380,55 1440,50 L1440,90 L0,90 Z" fill="#1a8fc1" fill-opacity="0.25"/>
+    </svg>
+    <svg class="wave-svg w3" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 C240,30 480,80 720,60 C960,40 1200,75 1440,60 L1440,90 L0,90 Z" fill="#e8f6fd" fill-opacity="1"/>
+    </svg>
+  </div>
+</div>
+
+<div class="sticky-bar">
+  <button class="tab active" onclick="showDay(1,this)">☀️ DAY 1 · 5/1</button>
+  <button class="tab" onclick="showDay(2,this)">🌊 DAY 2 · 5/2</button>
+</div>
+
+<div class="content">
+
+  <!-- DAY 1 -->
+  <div class="day-section active" id="day1">
+    <div class="day-header">
+      <span class="day-badge">Day 1</span>
+      <span class="day-title">영도 & 광안리</span>
+    </div>
+
+    <div class="highlight-box">
+      🚄 <strong>탑승 포인트</strong> — 선재는 서울역에서 먼저 탑승, 미영이는 수원역에서 합류!
+    </div>
+
+    <div class="timeline">
+
+      <div class="event">
+        <div class="event-dot move"></div>
+        <div class="event-card">
+          <div class="event-time">10:12 → 13:35</div>
+          <div class="event-place">🚄 부산역 도착 <span class="tag tag-move">이동</span></div>
+          <div class="event-desc">서울(수원) → 부산 KTX 이동</div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-dot food"></div>
+        <div class="event-card">
+          <div class="event-time">~ 14:00</div>
+          <div class="event-place">🍖 부산족발 <span class="tag tag-food">점심</span></div>
+          <div class="event-desc">냉채족발 점심 식사</div>
+          <div class="address">📍 부산 중구 광복로 13-1</div>
+          <div class="event-tip">
+            <span class="tip-label">🚇 이동</span>
+            부산역 → 자갈치역 1호선 15분
+          </div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-dot"></div>
+        <div class="event-card">
+          <div class="event-time">14:00 — 16:00</div>
+          <div class="event-place">🏘️ 흰여울문화마을 <span class="tag tag-sight">관광</span></div>
+          <div class="event-desc">골목골목 구경</div>
+          <div class="address">📍 부산 영도구 영선동4가 605-3</div>
+          <div class="event-tip">
+            <span class="tip-label">🚌 이동</span>
+            부산족발 → 흰여울문화마을 버스 약 30분
+          </div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-dot food"></div>
+        <div class="event-card">
+          <div class="event-time">16:00 — 18:00</div>
+          <div class="event-place">🐟 영도 해녀촌 <span class="tag tag-food">저녁</span></div>
+          <div class="event-desc">해녀촌 이동 후 식사</div>
+          <div class="address">📍 부산 영도구 중리남로 2-35 (영도해녀문화전시관 1층)</div>
+          <div class="event-tip">
+            <span class="tip-label">⏰ 주의</span>
+            19:00까지 영업! · 흰여울 → 해녀촌 버스 약 20분
+          </div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-dot night"></div>
+        <div class="event-card">
+          <div class="event-time">18:00 ~</div>
+          <div class="event-place">🏮 영도 포장마차 거리 <span class="tag tag-night">야식</span></div>
+          <div class="event-desc">포장마차 거리에서 추가 식사</div>
+          <div class="address">📍 부산 영도구 봉래동1가 1 (영도관광안내센터)</div>
+          <div class="event-tip">
+            <span class="tip-label">🚌 이동</span>
+            해녀촌 → 포장마차 거리 버스 약 20분
+          </div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-dot sleep"></div>
+        <div class="event-card">
+          <div class="event-time">이후</div>
+          <div class="event-place">🌊 광안리 / 숙소 <span class="tag tag-sleep">마무리</span></div>
+          <div class="event-desc">광안리에서 맥주 한 잔 또는 바로 숙소로</div>
+          <div class="address">📍 숙소: 부산 남구 유엔평화로 35 (르이데아, 대연동)</div>
+          <div class="event-tip">
+            <span class="tip-label">🚌 이동</span>
+            포장마차 거리 → 광안리(숙소) 버스·지하철 약 1시간 (환승 필요)
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-section" id="day2">
+    <div class="day-header">
+      <span class="day-badge">Day 2</span>
+      <span class="day-title">해운대 & 밀락더마켓</span>
+    </div>
+
+    <div class="highlight-box">
+      🏠 <strong>숙소 → 해운대</strong> — 대연역(도보 5분) → 지하철 2호선 → 해운대역, 약 30분
+    </div>
+
+    <div class="timeline">
+
+      <div class="event">
+        <div class="event-dot move"></div>
+        <div class="event-card">
+          <div class="event-time">오전</div>
+          <div class="event-place">🛏️ 기상 & 해운대 출발 <span class="tag tag-move">이동</span></div>
+          <div class="event-desc">숙소 체크아웃 후 해운대로 출발</div>
+          <div class="event-tip">
+            <span class="tip-label">🚇 이동</span>
+            대연역 → 해운대역 지하철 2호선 약 30분
+          </div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-dot food"></div>
+        <div class="event-card">
+          <div class="event-time">12:00 — 13:00</div>
+          <div class="event-place">🐟 해운대 전통시장 — 마산이모집 <span class="tag tag-food">점심</span></div>
+          <div class="event-desc">생선구이 정식 (밥 + 생선구이 + 된장찌개) 10,000원</div>
+          <div class="event-tip">
+            <span class="tip-label">🍽️ 메뉴</span>
+            산낙지, 멍게, 파전, 생선 등도 판매
+          </div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-dot"></div>
+        <div class="event-card">
+          <div class="event-time">13:00 — 14:00</div>
+          <div class="event-place">🛍️ 해운대 전통시장 구경 <span class="tag tag-sight">쇼핑</span></div>
+          <div class="event-desc">식사 후 소품샵 & 간식 탐방</div>
+          <div class="event-tip">
+            <span class="tip-label">📍 추천</span>
+            소품샵: 고래서이뻐, 런던상회 · 카페: 카페 히토(일본감성), 로우앤스윗
+          </div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-dot"></div>
+        <div class="event-card">
+          <div class="event-time">14:00 — 17:00</div>
+          <div class="event-place">☕ 해리단길 <span class="tag tag-sight">카페</span></div>
+          <div class="event-desc">해리단길 카페 & 소품샵 구경</div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-dot move"></div>
+        <div class="event-card">
+          <div class="event-time">17:00 — 17:10</div>
+          <div class="event-place">🚶 해성막창 본점 이동 <span class="tag tag-move">이동</span></div>
+          <div class="event-desc">해리단길 → 해성막창 도보 약 10분</div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-dot food"></div>
+        <div class="event-card">
+          <div class="event-time">17:10 — 19:00</div>
+          <div class="event-place">🥩 해성막창 본점 <span class="tag tag-food">저녁</span></div>
+          <div class="event-desc">막창 저녁 식사</div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-dot"></div>
+        <div class="event-card">
+          <div class="event-time">19:00 — 20:00</div>
+          <div class="event-place">🌅 광안리 해수욕장 <span class="tag tag-sight">산책</span></div>
+          <div class="event-desc">해수욕장 구경 & 산책</div>
+          <div class="event-tip">
+            <span class="tip-label">🚇 이동</span>
+            해성막창 → 해운대역 도보 7분 → 2호선 → 금련산역 13분 → 광안리 도보 7분 (총 약 28분)
+          </div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-dot night"></div>
+        <div class="event-card">
+          <div class="event-time">20:00 — 20:15</div>
+          <div class="event-place">✨ 광안리 드론쇼 <span class="tag tag-night">특별</span></div>
+          <div class="event-desc">광안리 해수욕장 드론쇼 관람 🎆</div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-dot move"></div>
+        <div class="event-card">
+          <div class="event-time">20:15 — 20:30</div>
+          <div class="event-place">🚶 밀락더마켓 이동 <span class="tag tag-move">이동</span></div>
+          <div class="event-desc">광안리 → 밀락더마켓 도보 약 12분</div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-dot night"></div>
+        <div class="event-card">
+          <div class="event-time">20:30 ~</div>
+          <div class="event-place">🌃 밀락더마켓 <span class="tag tag-night">야간</span></div>
+          <div class="event-desc">밀락더마켓 구경 & 마무리</div>
+          <div class="event-tip">
+            <span class="tip-label">🏠 귀가</span>
+            대중교통: 약 40분 (버스 환승 1회) · 택시: 약 23분 (약 8,700원)
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">🌊 부산 여행 잘 다녀오세요! 🦞 ☀️</div>
+
+<script>
+function showDay(num, btn) {
+  document.querySelectorAll('.day-section').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('day' + num).classList.add('active');
+  btn.classList.add('active');
+  const events = document.querySelectorAll('#day' + num + ' .event');
+  events.forEach(e => {
+    e.style.animation = 'none';
+    e.offsetHeight;
+    e.style.animation = '';
+  });
+}
+</script>
+
+</body>
+</html>
